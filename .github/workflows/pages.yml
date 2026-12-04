@@ -1,0 +1,43 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}  # never cancel a deployment half-way
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      # rsvg-convert renders the SVGs; fontconfig resolves the fonts vendored in fonts/ (build.py hides system fonts);
+      # ImageMagick shrinks the site's PNGs to a palette (the build skips that step, with a notice, if it is missing).
+      - name: Install librsvg and ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin fontconfig imagemagick
+      - name: Renderer versions (drawn and checked locally with librsvg 2.63, Pango 1.58)
+        run: rsvg-convert --version && (magick -version || convert -version)
+      - name: Check against STYLE.md, render, build the gallery
+        run: ./build.py --check --site
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

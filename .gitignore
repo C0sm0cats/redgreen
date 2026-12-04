@@ -1,0 +1,5 @@
+# Build output. The README hero is the only rendered image kept in git.
+site/
+images/*
+!images/grid.png
+__pycache__/
