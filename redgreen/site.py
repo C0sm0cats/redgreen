@@ -144,7 +144,7 @@ def index(arts):
     return head(f"{NAME}: {TAGLINE[:-1].lower()}", f"{TAGLINE} {len(arts)} minimal red-and-green illustrations about work, craft and life.",
                 "", "og/index.png", f"The {NAME} wordmark over a dashed red line that ends in a cross and a solid green line that dips, then climbs.", "") + f'''<header class="top">
 <a class="logo" href="./" aria-label="{NAME}, home">{LOGO}</a>
-<p class="tagline">{TAGLINE}</p>
+<h1 class="tagline">{TAGLINE}</h1>
 <p class="intro">Minimal illustrations in two colours: <b class="r">red</b> for the trap, <b class="g">green</b> for what works. Each one is a few lines of Python.</p>
 </header>
 <nav class="filters" aria-label="Filter the gallery">
@@ -176,7 +176,8 @@ def index(arts):
 
 
 def one(a, prev, nxt):
-    """The page of one illustration. `prev` and `nxt` are its neighbours on the wall: left and right arrows."""
+    """The page of one illustration. `prev` and `nxt` are the illustrations numbered just below and above it,
+    or None at either end of the collection: left and right arrows."""
     return head(f"{a.title} · {NAME}", a.caption, f"{a.id}/", f"og/{a.id}.png", a.alt, "../") + f'''<header class="top small">
 <a class="logo" href="../" aria-label="{NAME}, back to the gallery">{LOGO}</a>
 </header>
@@ -188,10 +189,11 @@ def one(a, prev, nxt):
 <p class="caption">{e(a.caption)}</p>
 <p class="actions"><a class="btn main" href="../images/{a.id}.png" download="{NAME}-{a.id}.png">Download PNG</a>
 <button class="btn" type="button" data-copy="{BASE}{a.id}/" hidden>Copy link</button>
+<a class="btn" href="{REPO}/blob/main/redgreen/art/{a.file}">View the code</a>
 <a class="btn" href="../">All illustrations</a></p>
 <nav class="pager" aria-label="Other illustrations">
-<a class="prev mono" href="../{prev.id}/" rel="prev">← {prev.number:03d}<b>{e(prev.title)}</b></a>
-<a class="next mono" href="../{nxt.id}/" rel="next">{nxt.number:03d} →<b>{e(nxt.title)}</b></a>
+{f'<a class="prev mono" href="../{prev.id}/" rel="prev">← {prev.number:03d}<b>{e(prev.title)}</b></a>' if prev else ''}
+{f'<a class="next mono" href="../{nxt.id}/" rel="next">{nxt.number:03d} →<b>{e(nxt.title)}</b></a>' if nxt else ''}
 </nav>
 <p class="fine">Free to share unmodified, with credit, for non-commercial use (<a rel="license" href="{LICENCE}">CC BY-NC-ND 4.0</a>).</p>
 </div>
@@ -225,7 +227,7 @@ def shrink(paths):
 
 
 def build(arts, root, images, out, renderer):
-    """Write the whole site to `out`. Everything is ordered newest first: wall, lightbox, pager, social card."""
+    """Write the whole site to `out`. The wall and lightbox run newest first; the pager follows the numbering."""
     shutil.rmtree(out, ignore_errors=True)
     for sub in ("images", "thumbs", "large", "og", "fonts"):
         os.makedirs(os.path.join(out, sub))
@@ -256,9 +258,9 @@ def build(arts, root, images, out, renderer):
         print("note: ImageMagick not found, site images left unoptimised (apt: imagemagick, brew: imagemagick)")
 
     write("index.html", index(wall))
-    for i, a in enumerate(wall):
+    for i, a in enumerate(arts):
         os.makedirs(os.path.join(out, a.id))
-        write(os.path.join(a.id, "index.html"), one(a, wall[i - 1], wall[(i + 1) % len(wall)]))
+        write(os.path.join(a.id, "index.html"), one(a, arts[i - 1] if i else None, arts[i + 1] if i + 1 < len(arts) else None))
     # GitHub Pages serves 404.html at any depth, so its links are absolute.
     write("404.html", head(f"Not found · {NAME}", TAGLINE, "404.html", "og/index.png", NAME, BASE,
                            '\n<meta name="robots" content="noindex">')
