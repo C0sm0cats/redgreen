@@ -7,6 +7,7 @@ import shutil
 import subprocess
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from html import escape as e
 
 from . import draw
@@ -92,6 +93,7 @@ def head(title, description, path, image, alt, root, extra=""):
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <link rel="preload" href="{root}fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}style.css">
+<link rel="alternate" type="application/atom+xml" title="{NAME}" href="{BASE}feed.xml">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
@@ -123,7 +125,7 @@ red for the trap, green for what works.</p></div>
 <p>Share the illustrations freely, unmodified, with credit, for non-commercial use:
 <a rel="license" href="{LICENCE}">CC BY-NC-ND 4.0</a>. The code is MIT.</p></div>
 <div><h2 class="mono">Source</h2>
-<p>Every illustration is a file in <a href="{REPO}">the repository</a>. Fonts: Space Grotesk and JetBrains Mono (SIL OFL).</p></div>
+<p>Every illustration is a file in <a href="{REPO}">the repository</a>. New ones arrive in the <a href="{BASE}feed.xml">feed</a>. Fonts: Space Grotesk and JetBrains Mono (SIL OFL).</p></div>
 </footer>
 </div>
 </body>
@@ -201,6 +203,47 @@ def one(a, prev, nxt):
 ''' + foot("../")
 
 
+def added_dates(root):
+    """When each illustration file first entered git, as {filename: ISO date}. Empty without git history."""
+    done = subprocess.run(["git", "-C", root, "log", "--diff-filter=A", "--format=@%cI", "--name-only", "--", "redgreen/art"],
+                          capture_output=True, text=True)
+    dates, when = {}, None
+    for row in done.stdout.splitlines() if done.returncode == 0 else []:
+        if row.startswith("@"):
+            when = row[1:]
+        elif row:
+            dates[os.path.basename(row)] = when  # log runs newest first: the last write is the first commit
+    return dates
+
+
+def feed(arts, dates, size=20):
+    """Atom feed of the latest illustrations, newest first. Entry ids are page URLs, so they never change."""
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    entries = "".join(f'''<entry>
+<title>{a.number:03d} · {e(a.title)}</title>
+<link rel="alternate" type="text/html" href="{BASE}{a.id}/"/>
+<id>{BASE}{a.id}/</id>
+<updated>{dates.get(a.file, now)}</updated>
+<category term="{a.theme}"/>
+<summary>{e(a.caption)}</summary>
+<content type="html">{e(f'<p><img src="{BASE}images/{a.id}.png" width="1080" height="1080" alt="{e(a.alt)}"></p><p>{e(a.caption)}</p>')}</content>
+</entry>
+''' for a in arts[:size])
+    updated = max((dates.get(a.file, now) for a in arts[:size]), default=now)
+    return f'''<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>{NAME}</title>
+<subtitle>{e(TAGLINE)}</subtitle>
+<link rel="self" type="application/atom+xml" href="{BASE}feed.xml"/>
+<link rel="alternate" type="text/html" href="{BASE}"/>
+<id>{BASE}</id>
+<updated>{updated}</updated>
+<author><name>{NAME}</name></author>
+<icon>{BASE}apple-touch-icon.png</icon>
+{entries}</feed>
+'''
+
+
 def shrink(paths):
     """Rewrite PNGs in place with a 256-colour palette, about 60% smaller. Returns False if ImageMagick is missing.
 
@@ -270,4 +313,5 @@ def build(arts, root, images, out, renderer):
           + foot(BASE))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in [""] + [a.id + "/" for a in wall]) + "</urlset>\n")
+    write("feed.xml", feed(wall, added_dates(root)))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")

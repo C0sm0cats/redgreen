@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # full history: feed.xml dates each illustration by the commit that added it
       # rsvg-convert renders the SVGs; fontconfig resolves the fonts vendored in fonts/ (build.py hides system fonts);
       # ImageMagick shrinks the site's PNGs to a palette (the build skips that step, with a notice, if it is missing).
       - name: Install librsvg and ImageMagick
