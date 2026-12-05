@@ -66,9 +66,22 @@
     current = work;
     const id = idOf(work), thumb = $('img', work);
     zoom(false);
-    img.src = `images/${id}.png`;
-    img.srcset = `images/${id}.png 1080w, large/${id}.png 2160w`;
+    // Never leave the previous picture up: show this one's thumbnail at once, swap in the full size once it has loaded.
+    img.removeAttribute('srcset');
+    img.src = `thumbs/${id}.png`;
     img.alt = thumb.alt;
+    const srcset = `images/${id}.png 1080w, large/${id}.png 2160w`;
+    const load = (retry) => {
+      const full = new Image();
+      full.sizes = img.sizes;
+      full.srcset = srcset;
+      full.src = `images/${id}.png` + (retry ? `?r=${Date.now()}` : '');
+      full.decode().then(() => {
+        if (current !== work) return;
+        img.src = full.src;
+        if (!retry) img.srcset = srcset;  // the same URLs as `full`: served from cache, and zoom can still pick large/
+      }, () => { if (!retry && current === work) setTimeout(() => load(true), 800); });  // one retry, then keep the thumbnail
+    };
     $('.lb-no').textContent = $('.mono', work).textContent;
     $('.lb-title').textContent = $('h2', work).textContent;
     $('.lb-cap').textContent = $('.plate p', work).textContent;
@@ -80,6 +93,7 @@
     dl.download = `redgreen-${id}.png`;
     if (!lb.open) lb.showModal();
     sizes();
+    load(false);
     history.replaceState(null, '', location.pathname + location.search + '#' + id);
     for (const step of [-1, 1]) {  // warm the neighbours
       const next = list[list.indexOf(work) + step];
