@@ -25,6 +25,11 @@ button,input{font:inherit;color:inherit}
 .intro{color:var(--mute);max-width:46ch;margin:0}
 .intro b{font-weight:500}.intro .r{color:var(--red)}.intro .g{color:var(--green)}
 .top.small{padding:28px 0 20px}.top.small .logo{font-size:30px}
+.top{position:relative}
+.rss{position:absolute;right:0;top:clamp(36px,5.5vw,72px);display:flex;gap:8px;align-items:center;text-decoration:none;
+  padding:9px 12px;border:1px solid var(--line);border-radius:99px}
+.rss:hover{color:var(--ink);border-color:var(--mute)}
+.top.small .rss{top:28px}
 .lost{min-height:30vh}.lost .tagline{margin-top:0}.lost a{color:var(--ink)}
 
 /* Filters */

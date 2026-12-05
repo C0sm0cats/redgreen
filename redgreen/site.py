@@ -19,6 +19,9 @@ LICENCE = "https://creativecommons.org/licenses/by-nc-nd/4.0/"
 NAME = "redgreen"
 TAGLINE = "Small lessons, drawn as code."
 LOGO = '<span class="r">red</span><span class="g">green</span>'
+RSS_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="5" cy="19" r="2.5" fill="currentColor"/>'
+            '<path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>')
+RSS = f'<a class="rss mono" href="{BASE}feed.xml" title="Subscribe to new illustrations (Atom feed)">{RSS_ICON}RSS</a>'
 WEB_FONTS = ("SpaceGrotesk-Bold.woff2", "SpaceGrotesk-Medium.woff2", "JetBrainsMono-Bold.woff2", "JetBrainsMono-Medium.woff2")
 THUMB, LARGE = 600, 2160
 
@@ -125,7 +128,7 @@ red for the trap, green for what works.</p></div>
 <p>Share the illustrations freely, unmodified, with credit, for non-commercial use:
 <a rel="license" href="{LICENCE}">CC BY-NC-ND 4.0</a>. The code is MIT.</p></div>
 <div><h2 class="mono">Source</h2>
-<p>Every illustration is a file in <a href="{REPO}">the repository</a>. New ones arrive in the <a href="{BASE}feed.xml">feed</a>. Fonts: Space Grotesk and JetBrains Mono (SIL OFL).</p></div>
+<p>Every illustration is a file in <a href="{REPO}">the repository</a>. New ones arrive in the <a href="{BASE}feed.xml">RSS feed</a>. Fonts: Space Grotesk and JetBrains Mono (SIL OFL).</p></div>
 </footer>
 </div>
 </body>
@@ -145,7 +148,7 @@ def index(arts):
 ''' for i, a in enumerate(arts))
     return head(f"{NAME}: {TAGLINE[:-1].lower()}", f"{TAGLINE} {len(arts)} minimal red-and-green illustrations about work, craft and life.",
                 "", "og/index.png", f"The {NAME} wordmark over a dashed red line that ends in a cross and a solid green line that dips, then climbs.", "") + f'''<header class="top">
-<a class="logo" href="./" aria-label="{NAME}, home">{LOGO}</a>
+<a class="logo" href="./" aria-label="{NAME}, home">{LOGO}</a>{RSS}
 <h1 class="tagline">{TAGLINE}</h1>
 <p class="intro">Minimal illustrations in two colours: <b class="r">red</b> for the trap, <b class="g">green</b> for what works. Each one is a few lines of Python.</p>
 </header>
@@ -181,7 +184,7 @@ def one(a, prev, nxt):
     """The page of one illustration. `prev` and `nxt` are the illustrations numbered just below and above it,
     or None at either end of the collection: left and right arrows."""
     return head(f"{a.title} · {NAME}", a.caption, f"{a.id}/", f"og/{a.id}.png", a.alt, "../") + f'''<header class="top small">
-<a class="logo" href="../" aria-label="{NAME}, back to the gallery">{LOGO}</a>
+<a class="logo" href="../" aria-label="{NAME}, back to the gallery">{LOGO}</a>{RSS}
 </header>
 <main id="main" class="one">
 <div class="frame"><img src="../images/{a.id}.png" srcset="../images/{a.id}.png 1080w, ../large/{a.id}.png 2160w" sizes="(max-width: 860px) 100vw, 82vh" width="1080" height="1080" alt="{e(a.alt)}"></div>
