@@ -9,6 +9,8 @@ About work, craft, money, health, teams and the rest of life. Each one is a shor
 
 **See them all in the gallery: https://c0sm0cats.github.io/redgreen/**
 
+New illustrations arrive in the Atom feed: https://c0sm0cats.github.io/redgreen/feed.xml
+
 Free to share, unmodified and with credit, for non-commercial use ([CC BY-NC-ND 4.0](LICENSE-IMAGES)).
 
 ## How it is made
