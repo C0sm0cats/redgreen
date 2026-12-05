@@ -4,8 +4,8 @@ from redgreen.draw import *
 TITLE = "Argue in the room"
 CAPTION = "The objection saved for the corridor ships anyway."
 THEME = "teams"
-ALT = ("A meeting room with a plan on the wall and a table. Inside, a figure points at the plan, a solid green speech "
-       "bubble aimed at it. Outside the door, two figures in the corridor share a dashed red speech bubble.")
+ALT = ("A meeting room with a plan on the wall, one of its lines rewritten in green with a tick. A figure points "
+       "at it; the seated colleague speaks in a solid green speech bubble. Outside the door, two figures in the corridor share a dashed red speech bubble.")
 
 FLOOR = 790
 WALL_L, WALL_R, CEIL, DOOR_TOP = 95, 610, 250, 560
@@ -31,16 +31,20 @@ def draw():
     px, py, pw, ph = 140, 470, 170, 210
     b += rect(px, py, pw, ph, W, MID, r=4)
     for i, k in enumerate((0.7, 0.5, 0.8, 0.4)):
-        b += line(px + 28, py + 48 + i * 42, px + 28 + (pw - 56) * k, py + 48 + i * 42, W, MID)
-    # a colleague at the table, and the person who objects where it counts
+        y = py + 48 + i * 42
+        if i == 2:   # the line the objection changed
+            b += line(px + 28, y, px + 28 + (pw - 56) * 0.66, y, G, BOLD) + check(px + pw - 24, y - 2, 28, G, MID)
+        else:
+            b += line(px + 28, y, px + 28 + (pw - 56) * k, y, W, MID)
+    # the presenter, and the colleague who objects where it counts
     cx, ch = 520, 180
     seat = FLOOR - 0.29 * ch + 6
     b += poly([(cx + 34, seat - 100), (cx + 34, FLOOR)], W, MID) + poly([(cx + 34, seat), (cx - 30, seat), (cx - 30, FLOOR)], W, MID)
     b += fig(cx, FLOOR, "sit", ch, W, flip=True)
     sx = 400
     b += fig(sx, FLOOR, "point", 210, W, flip=True)
-    hx, hy = joints(sx, FLOOR, "point", 210, flip=True)["head"]
-    b += bubble(200, 300, 200, 100, 120, (hx - 10, hy - 36), G, False)
+    hx, hy = joints(cx, FLOOR, "sit", ch, flip=True)["head"]
+    b += bubble(360, 330, 210, 100, 130, (hx + 2, hy - 34), G, False)
     # the corridor
     a, c = 735, 905
     b += fig(a, FLOOR, "stand", 200, W)

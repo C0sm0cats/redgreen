@@ -2,7 +2,7 @@
 from redgreen.draw import *
 
 TITLE = "How it usually goes"
-CAPTION = "Your plan is special. So was everyone else's."
+CAPTION = "Your plan is special. So was everyone else’s."
 THEME = "thinking"
 ALT = ("Ten arrows launched from a start line towards a deadline line. Eight dashed red arrows fall short at "
        "different points, two solid green ones cross it. A short white eleventh arrow at the start is labelled yours.")

@@ -2,10 +2,10 @@
 from redgreen.draw import *
 
 TITLE = "The muse keeps hours"
-CAPTION = "Ideas visit the people who are already at the desk."
+CAPTION = "Wait for lightning and you work one day in ten."
 THEME = "creativity"
-ALT = ("Two rows of ten day cells. Top: a green tick in every cell and three green sparks landing on ticked days. "
-       "Bottom: ten empty cells and a dashed red lightning bolt striking the one cell that holds a white tick.")
+ALT = ("Two rows of ten day cells. Top: ten empty cells and a dashed red lightning bolt striking the one cell that "
+       "holds a white tick. Bottom: a green tick in every cell and three green sparks landing on ticked days.")
 
 CELL, GAP, LEFT = 78, 12, 85
 
@@ -34,19 +34,19 @@ def bolt(x, tip):
 
 
 def draw():
+    # The trap: wait for the bolt, and work only on the day it strikes.
+    low = 430
+    b = cells(low)
+    x = cx(6)
+    b += bolt(x, low - 8)
+    b += rect(x - CELL / 2, low, CELL, CELL, W, MID, r=6) + check(x, low + CELL / 2, 40, W, MID)
+    b += label(LEFT, low + CELL + 48, "10 days · 1 idea", R, anchor="start")
     # What works: at the desk every day; some days an idea lands.
-    top = 330
-    b = cells(top)
+    top = 690
+    b += cells(top)
     for i in range(10):
         b += check(cx(i), top + CELL / 2, 40, G, MID)
     for i in (2, 5, 8):
         b += spark(cx(i), top - 58)
-    b += label(LEFT, top + CELL + 52, "every day", G, anchor="start")
-    # The trap: wait for the bolt, and work only on the day it strikes.
-    low = 700
-    b += cells(low)
-    x = cx(6)
-    b += bolt(x, low - 8)
-    b += rect(x - CELL / 2, low, CELL, CELL, W, MID, r=6) + check(x, low + CELL / 2, 40, W, MID)
-    b += label(LEFT, low + CELL + 52, "waiting for it", R, anchor="start")
+    b += label(LEFT, top + CELL + 52, "10 days · 3 ideas", G, anchor="start")
     return b

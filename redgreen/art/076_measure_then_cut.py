@@ -5,7 +5,7 @@ TITLE = "Measure, then cut"
 CAPTION = "The slow part is rarely the part you suspected."
 THEME = "engineering"
 ALT = ("A bar chart of time spent in four steps: parse, query, render, log. Query towers over the rest. "
-       "A dashed red arrow labelled guess points at the small parse bar; a solid green arrow labelled measured "
+       "A dashed red arrow labelled suspect, 10%, points at the small parse bar; a solid green arrow labelled measured, 70%, "
        "points at the tall query bar.")
 
 BASE = 760
@@ -23,7 +23,7 @@ def draw():
         tops.append((x + BW / 2, BASE - h))
     (px, py), (qx, qy) = tops[0], tops[1]
     b += arrow(px, 470, px, py - 30, R, BOLD, dash=True)
-    b += label(px, 436, "guess", R)
-    b += arrow(qx + 300, qy + 40, qx + BW / 2 + 28, qy + 40, G, BOLD)
-    b += label(qx + 330, qy + 51, "measured", G, anchor="start")
+    b += label(px, 436, "suspect · 10%", R)
+    b += arrow(qx + 250, qy + 40, qx + BW / 2 + 28, qy + 40, G, BOLD)
+    b += label(qx + 280, qy + 51, "measured · 70%", G, anchor="start")
     return b

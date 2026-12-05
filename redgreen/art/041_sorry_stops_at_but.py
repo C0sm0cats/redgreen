@@ -2,10 +2,10 @@
 from redgreen.draw import *
 
 TITLE = "Sorry stops at but"
-CAPTION = "Everything after the but is the real message."
+CAPTION = "The first half apologises. The rest takes it back."
 THEME = "life"
 ALT = ("Two bridges between the same two cliffs. Top: one solid green span labelled sorry reaches across. "
-       "Bottom: a white span stops halfway at a red mark labelled but, and its dashed red pieces fall away.")
+       "Bottom: a white span stops halfway at a red mark labelled but, a grey ghost marks the missing half, and three dashed red slabs of deck fall away.")
 
 L, RX = 250, 830  # inner edges of the two cliffs
 
@@ -21,15 +21,15 @@ def draw():
     b = banks(top, 110) + banks(low, 230)
     # What works: one span, bank to bank.
     b += line(L, top, RX, top, G, BOLD)
-    b += label(CX, top - 40, "sorry.", G)
+    b += label(CX, top - 40, "sorry", G)
     # The trap: it starts the same, then breaks at the but.
     mid = 540
     b += line(L, low, mid, low, W, BOLD)
     b += line(mid, low - 48, mid, low + 34, R, MID)
-    b += line(mid + 40, low, RX - 10, low, DIM, HAIR)
-    pieces = [(598, 640, 12), (676, 700, 34), (752, 778, 62)]
-    for x, y, a in pieces:
-        b += group(line(-38, 0, 38, 0, R, BOLD, dash=True), x, y, a)
+    b += line(mid + 40, low, RX - 10, low, DIM, MID)  # where the second half should be
+    slabs = [(615, 652, 14), (745, 712, -20), (665, 792, 32)]  # three loose slabs, falling apart
+    for x, y, a in slabs:
+        b += group(rect(-42, -9, 84, 18, R, MID, dash=True), x, y, a)
     b += label(mid, low - 76, "but", R)
-    b += label(L + 10, low - 40, "sorry", MUTE, anchor="start")
+    b += label((L + mid) / 2, low - 40, "sorry", W)
     return b

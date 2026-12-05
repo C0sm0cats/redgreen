@@ -13,18 +13,15 @@ LEFT, RIGHT = 124, 800
 
 def draw():
     r = (BOT - TOP) / 2
-    # The belt: a dashed red loop over white rollers, running into the doorway.
-    b = ""
-    for x in range(LEFT + 32, RIGHT - 10, 92):
-        b += circle(x, TOP + r, 18, W, HAIR)
-    b += line(LEFT, TOP, RIGHT, TOP, R, BOLD, dash=True) + line(LEFT, BOT, RIGHT, BOT, R, MID, dash=True)
+    # The belt: a dashed red loop running into the doorway.
+    b = line(LEFT, TOP, RIGHT, TOP, R, BOLD, dash=True) + line(LEFT, BOT, RIGHT, BOT, R, MID, dash=True)
     b += arc(LEFT, TOP + r, r, 180, 360, R, MID, dash=True)
     # Direction of travel.
-    for x in range(LEFT + 69, RIGHT - 60, 92):
+    for x in range(LEFT + 69, RIGHT - 60, 138):
         b += poly([(x, TOP + 18), (x + 18, TOP + r), (x, BOT - 18)], R, MID)
     # The exit nobody picked.
     b += poly([(820, 728), (820, 470), (960, 470), (960, 728)], R, MID, dash=True)
-    b += label(890, 790, "default", R)
+    b += label(890, 442, "default", R)
     # Standing still on the belt.
     b += fig(640, TOP - 6, "stand", 180, W)
     b += label(640, 790, "standing still", MUTE)

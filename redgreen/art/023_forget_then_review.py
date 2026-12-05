@@ -1,42 +1,35 @@
-"""Spaced repetition: each review, timed just before forgetting, makes the next forgetting slower."""
-import math
-
+"""Spaced repetition: the same number of reviews, spread out, outlasts reviews crammed together."""
 from redgreen.draw import *
 
 TITLE = "Forget, then review"
-CAPTION = "Reviewing just before you forget is the whole trick."
+CAPTION = "Same five reviews. Only the gaps are different."
 THEME = "learning"
-ALT = ("A memory-over-time chart. A dashed red curve starts high and decays to almost nothing. A solid green "
-       "sawtooth decays the same way at first, then jumps back to the top four times, each fall slower than the last.")
+ALT = ("Two timelines. Top: five red dots crowded into the first evening, then a long dashed red line ending in a "
+       "cross. Bottom: five green dots at gaps of 1, 2, 4 and 8 days on a solid green line ending in a tick.")
 
-LEFT, RIGHT, BASE, SCALE = 150, 975, 790, 470
-FLOOR = 0.06
-
-
-def y(r):
-    return BASE - 10 - SCALE * (FLOOR + (1 - FLOOR) * r)
+DAY, X = 50, 130      # px per day, day 0
+TOP, BOT = 370, 660   # the two timelines
+END = 955             # day 16: the test
 
 
 def draw():
-    b = poly([(130, 240), (130, BASE), (990, BASE)], MUTE, HAIR)
-    b += label(150, 262, "memory", MUTE, anchor="start", bg=False)
-    b += label(990, 838, "time", MUTE, anchor="end", bg=False)
-    # Cram once: one fall, all the way down.
-    red = [(x, y(math.exp(-(x - LEFT) / 70))) for x in range(LEFT, RIGHT + 1, 5)]
-    b += poly(red, R, BOLD, dash=True)
-    # Review each time memory halves; every review slows the next fall.
-    green, start, reviews = [], LEFT, []
-    for s in (70, 130, 240, 450, 1100):
-        end = min(RIGHT, start + round(s * math.log(2)))
-        green += [(x, y(math.exp(-(x - start) / s))) for x in range(start, end, 4)] + [(end, y(math.exp(-(end - start) / s)))]
-        if end < RIGHT:
-            reviews.append(end)
-            green.append((end, y(1)))
-        start = end
-    b += poly(green, G, BOLD)
-    for x in reviews:
-        b += dot(x, y(1), 13, G)
-    b += label(reviews[-1], y(1) - 34, "4th review", MUTE)
-    b += label(975, y(0) - 30, "crammed once", R, anchor="end")
-    b += label(975, 420, "reviewed", G, anchor="end")
+    # The trap: five reviews in one evening, then nothing.
+    b = ""
+    for i in range(5):
+        b += dot(X + i * 36, TOP, 15, R)
+    b += line(310, TOP, 895, TOP, R, BOLD, dash=True)
+    b += cross(END, TOP, 64, R, BOLD)
+    b += label(110, TOP + 90, "5 reviews · 1 evening", R, anchor="start")
+    # What works: the same five, each gap twice the last.
+    days = (0, 1, 3, 7, 15)
+    b += line(X, BOT, X + 15 * DAY, BOT, G, BOLD)
+    for d in days:
+        b += dot(X + d * DAY, BOT, 15, G)
+    for a, c in zip(days[1:], days[2:]):
+        b += label(X + (a + c) / 2 * DAY, BOT - 45, f"{c - a} d", MUTE)
+    b += check(END, BOT, 70, G, BOLD)
+    b += label(110, BOT + 90, "5 reviews · 16 days", G, anchor="start")
+    # The same test for both.
+    b += line(END, TOP + 60, END, BOT - 60, MUTE, HAIR)
+    b += label(END - 24, (TOP + BOT) / 2 + 11, "day 16", MUTE, anchor="end")
     return b

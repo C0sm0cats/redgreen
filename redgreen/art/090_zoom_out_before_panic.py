@@ -2,7 +2,7 @@
 from redgreen.draw import *
 
 TITLE = "Zoom out before panic"
-CAPTION = "Today's cliff is a notch on the ten-year chart."
+CAPTION = "Today’s cliff is a notch on the ten-year chart."
 THEME = "thinking"
 ALT = ("Left: a framed close-up of a steep dashed red plunge, labelled today. Right: a long solid green line "
        "rising across the stage with one tiny notch, inside a small box joined by thin lines to the close-up frame.")

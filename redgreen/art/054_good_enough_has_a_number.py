@@ -6,12 +6,12 @@ from redgreen.draw import *
 TITLE = "Good enough has a number"
 CAPTION = "Decide the tolerance before you start sanding."
 THEME = "craft"
-ALT = ("An error-over-time chart with a green tolerance line at 0.5 mm. A white curve falls below it: a solid "
-       "green stretch stops there under a tick, a dashed red stretch keeps creeping towards zero to the edge.")
+ALT = ("An error-over-time chart with a green tolerance line at 0.5 mm. A white curve falls to it "
+       "and stops on a green dot under a tick, done at 2 h; a dashed red stretch keeps creeping towards zero, sanding 5 h.")
 
 AX, AY = 110, 790          # axes origin: zero error
 TOL = AY - 150             # the tolerance, decided up front
-STOP = 545
+STOP = 451               # where the curve meets the tolerance
 
 
 def curve(x):
@@ -31,9 +31,9 @@ def draw():
     # Same work, two endings: stop at the number, or keep chasing zero.
     b += poly(pts(STOP, 930), R, BOLD, dash=True)
     b += poly([(915, curve(918) - 18), (948, curve(948)), (918, curve(918) + 18)], R, MID)
-    b += poly(pts(150, 451), W, BOLD)
-    b += poly(pts(451, STOP), G, BOLD)
-    b += check(STOP + 6, curve(STOP) - 92, 64, G)
-    b += label(STOP + 56, curve(STOP) - 108, "done", G, anchor="start")
-    b += label(948, AY - 95, "still sanding", R, anchor="end")
+    b += poly(pts(150, STOP), W, BOLD)
+    b += dot(STOP, TOL, 18, G)
+    b += check(STOP + 10, TOL - 80, 64, G)
+    b += label(STOP + 60, TOL - 96, "done · 2 h", G, anchor="start")
+    b += label(948, AY - 108, "sanding · 5 h", R, anchor="end")
     return b

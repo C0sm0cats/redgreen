@@ -6,40 +6,48 @@ from redgreen.draw import *
 TITLE = "The map has a date"
 CAPTION = "What you know was true when you learned it."
 THEME = "thinking"
-ALT = ("Left: a folded map dated 2019 with a dashed red route straight between two dots. Right: the same two dots "
-       "on the ground today, with a river between them; the red route stops at a cross, and a green route goes round by a bridge.")
+ALT = ("Left: a map dated 2019, a river with a bridge on it, and a dashed red route straight across the bridge between two dots. "
+       "Right: the same ground today; the old bridge is a grey ghost, the red route stops at a cross, and a green route goes round by a new bridge.")
 
 ROUTE_Y = 565
-MAP = (100, ROUTE_Y - 145, 340, 290)  # x, y, w, h
-RIVER, RY0, RY1 = 770, 285, 815
+MAP = (90, ROUTE_Y - 160, 380, 320)  # x, y, w, h
+RIVER, RY0, RY1 = 770, 305, 770
 
 
-def bank(dx):
-    pts = [(RIVER + dx + 16 * math.sin((y - RY0) / 70), y) for y in range(RY0, RY1 + 1, 10)]
-    return poly(pts, W, MID)
+def bank(dx, river=RIVER, y0=RY0, y1=RY1, amp=16, w=MID):
+    pts = [(river + dx + amp * math.sin((y - y0) / 70), y) for y in range(y0, y1 + 1, 10)]
+    return poly(pts, W, w)
+
+
+def bridge(x, y, half, gap, color=W, w=MID):
+    """Two rails across the water."""
+    return line(x - half, y - gap, x + half, y - gap, color, w) + line(x - half, y + gap, x + half, y + gap, color, w)
 
 
 def draw():
     x, y, w, h = MAP
-    # The map: drawn in 2019, before the river moved.
+    # The map: right in 2019.
     b = rect(x, y, w, h, W, MID)
-    for i in (1, 2):
-        b += line(x + w * i / 3, y + 8, x + w * i / 3, y + h - 8, DIM, HAIR)
     my = y + h / 2
+    mx = x + w / 2
+    # In 2019 the river was there too, and a bridge sat on the straight line.
+    b += bank(-24, mx, y + 14, y + h - 14, 10, MID) + bank(24, mx, y + 14, y + h - 14, 10, MID)
+    b += bridge(mx, my, 44, 24)
     b += line(x + 50, my, x + w - 50, my, R, BOLD, dash=True)
     b += dot(x + 50, my, 14, W) + dot(x + w - 50, my, 14, W)
     b += label(x, y - 30, "map · 2019", MUTE, anchor="start")
-    b += label(x + w / 2, y + h + 60, "straight across", R)
+    b += label(x + w / 2, y + h + 60, "old bridge", R)
     # The ground today: a river through the old route.
     b += bank(-34) + bank(34)
     # The bridge: two rails across the water.
     by = 375
-    b += line(RIVER - 70, by - 22, RIVER + 70, by - 22, W, MID) + line(RIVER - 70, by + 22, RIVER + 70, by + 22, W, MID)
-    a, z = (565, ROUTE_Y), (975, ROUTE_Y)
+    b += bridge(RIVER, by, 70, 22)
+    b += bridge(RIVER, ROUTE_Y, 62, 22, DIM, HAIR)  # the old bridge, gone
+    a, z = (585, ROUTE_Y), (975, ROUTE_Y)
     b += line(a[0], ROUTE_Y, RIVER - 62, ROUTE_Y, R, BOLD, dash=True)
     b += cross(RIVER, ROUTE_Y, 46, R, BOLD)
-    b += poly([a, (675, by), (865, by), z], G, BOLD)
+    b += poly([a, (685, by), (865, by), z], G, BOLD)
     b += dot(*a, 14, W) + dot(*z, 14, W)
-    b += label(RIVER, 262, "by the bridge", G)
-    b += label(990, y + h + 60, "today", MUTE, anchor="end")
+    b += label(RIVER, 262, "new bridge", G)
+    b += label(RIVER, 826, "ground · today", MUTE)
     return b

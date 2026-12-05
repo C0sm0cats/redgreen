@@ -1,30 +1,38 @@
 """Invention is mostly combination: two known things, brought close enough to overlap."""
+import math
+
 from redgreen.draw import *
 
 TITLE = "New is two old things"
 CAPTION = "Most inventions are introductions."
 THEME = "creativity"
-ALT = ("A small white circle and a small white square, far apart, each with an arrow to a large circle and "
-       "square that overlap, the shared quarter filled solid green. Aside, an empty dashed red frame with a cross.")
+ALT = ("Left: a white wheel and, below it, a white suitcase, with a grey gap between them labelled millennia "
+       "apart. White arrows lead from both to a large solid green suitcase on two wheels, rolling "
+       "suitcase 1972.")
+
+
+def wheel(cx, cy, r, color, w):
+    """A spoked wheel."""
+    b = circle(cx, cy, r, color, w) + dot(cx, cy, 12, color)
+    for a in (0, 45, 90, 135):
+        dx, dy = r * math.sin(math.radians(a)), r * math.cos(math.radians(a))
+        b += line(cx - dx, cy - dy, cx + dx, cy + dy, color, HAIR)
+    return b
 
 
 def draw():
-    # Two old things.
-    b = circle(160, 340, 58, W, MID)
-    b += rect(102, 612, 116, 116, W, MID)
-    b += label(160, 452, "old", MUTE) + label(160, 790, "old", MUTE)
-    # Brought together: the overlap is the new thing.
-    sq, side, r = (325, 430), 225, 150
-    cx, cy = sq[0] + side, sq[1]  # the circle is centred on the square's top-right corner
-    b += path(f"M{cx} {cy} L{cx - r} {cy} A{r} {r} 0 0 0 {cx} {cy + r} Z", G, MID, fill=G)
-    b += rect(sq[0], sq[1], side, side, W, MID)
-    b += circle(cx, cy, r, W, MID)
-    b += arrow(230, 350, 300, 410, W, MID, bend=-8)
-    b += arrow(230, 670, 300, 615, W, MID, bend=8)
-    b += label(cx - r / 2, 712, "new", G)
-    # The trap: waiting for something to come from nothing.
-    b += line(740, 250, 740, 800, DIM, HAIR)
-    b += rect(805, 380, 150, 190, R, MID, dash=True)
-    b += cross(880, 475, 44, R, MID)
-    b += label(880, 640, "from nothing", R)
+    # Two old things, kept apart.
+    b = wheel(190, 330, 70, W, MID)
+    b += rect(110, 560, 160, 190, W, MID, r=12) + rect(155, 530, 70, 30, W, MID, r=8)
+    b += dim(190, 425, 190, 505, MUTE, HAIR, tick=18)
+    b += label(222, 494, "millennia apart", MUTE, anchor="start")
+    b += arrow(280, 330, 540, 430, W, MID)
+    b += arrow(290, 655, 540, 570, W, MID)
+    # Introduced: the new thing.
+    b += line(530, 738, 985, 738, W, MID)
+    b += rect(665, 240, 120, 50, G, BOLD, r=10)
+    b += rect(590, 290, 270, 380, G, MID, fill=G, r=16)
+    for x in (655, 795):
+        b += circle(x, 700, 34, G, BOLD) + dot(x, 700, 12, BG)
+    b += label(985, 812, "rolling suitcase · 1972", G, anchor="end")
     return b

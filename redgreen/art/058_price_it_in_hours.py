@@ -2,10 +2,11 @@
 from redgreen.draw import *
 
 TITLE = "Price it in hours"
-CAPTION = "That gadget costs thirty hours of your one life."
+CAPTION = "At $15 an hour, that gadget is most of a working week."
 THEME = "money"
-ALT = ("Top: a 450 dollar price tag, an arrow, then thirty small dashed red clocks in three rows. "
-       "Bottom: a 45 dollar tag, an arrow, then three solid green clocks, labelled worth it.")
+ALT = ("Top: a 450 dollar price tag, an arrow, then a dashed red payment card, labelled 1 tap. "
+       "Bottom: the same 450 dollar tag, an arrow, then thirty solid green clocks in three rows, "
+       "labelled 30 hours of work.")
 
 STEP, CR = 64, 23
 CX0 = 382
@@ -30,17 +31,19 @@ def clock(x, y, color, dash):
 
 
 def draw():
-    # Expensive: thirty hours of someone's working life.
-    b = tag(92, 375, "$450")
-    b += arrow(278, 375, 336, 375, W, MID)
-    for i in range(30):
-        b += clock(CX0 + (i % 10) * STEP, 311 + (i // 10) * STEP, R, True)
-    b += label(CX0 - CR, 524, "30 hours", R, anchor="start")
-    # Cheap in hours: three.
-    y = 688
-    b += tag(92, y, "$45")
+    # Seen in money: one tap and it is gone.
+    y = 330
+    b = tag(92, y, "$450")
     b += arrow(278, y, 336, y, W, MID)
-    for i in range(3):
-        b += clock(CX0 + i * STEP, y, G, False)
-    b += label(CX0 - CR, y + 92, "3 hours · worth it", G, anchor="start")
+    b += rect(382, y - 62, 200, 124, R, MID, dash=True, r=12)
+    b += line(382 + 22, y - 24, 382 + 178, y - 24, R, HAIR)
+    b += rect(406, y + 4, 44, 32, R, HAIR, fill=R, r=4)
+    b += label(382, y + 120, "1 tap", R, anchor="start")
+    # Seen in hours: thirty of them.
+    y = 650
+    b += tag(92, y, "$450")
+    b += arrow(278, y, 336, y, W, MID)
+    for i in range(30):
+        b += clock(CX0 + (i % 10) * STEP, y - STEP + (i // 10) * STEP, G, False)
+    b += label(CX0 - CR, y + 150, "30 hours of work", G, anchor="start")
     return b

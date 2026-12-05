@@ -31,11 +31,11 @@ def draw():
     b += poly(curve(1.06), W, BOLD)
     b += poly(curve(1.07), G, BOLD)
     g, w = pt(40, 1.07)[1], pt(40, 1.06)[1]
-    b += dim(EX + 40, g, EX + 40, w)
-    b += label(EX + 66, g + 11, "no fee", G, anchor="start")
-    b += label(EX + 66, (g + w) / 2 - 8, "the fee", R, anchor="start")
-    b += label(EX + 66, (g + w) / 2 + 36, "−31%", R, anchor="start")
-    b += label(EX + 66, w + 11, "1% fee", W, anchor="start")
+    b += dim(EX + 28, g, EX + 28, w)
+    b += label(EX + 52, g + 11, "no fee", G, anchor="start")
+    b += label(EX + 52, (g + w) / 2 - 8, "the fee", R, anchor="start")
+    b += label(EX + 52, (g + w) / 2 + 36, "31% gone", R, anchor="start")
+    b += label(EX + 52, w + 11, "1% fee", W, anchor="start")
     b += label(OX + 24, 252, "savings", MUTE, anchor="start")
     b += label(EX + 10, OY + 48, "40 years", MUTE, anchor="end", bg=False)
     return b

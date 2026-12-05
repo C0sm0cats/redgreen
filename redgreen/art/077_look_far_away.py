@@ -2,10 +2,10 @@
 from redgreen.draw import *
 
 TITLE = "Look far away"
-CAPTION = "Every twenty minutes, give your eyes twenty metres."
+CAPTION = "Eyes built for the horizon spend the day at 50 cm."
 THEME = "health"
 ALT = ("A figure sits at a desk. A short dashed red sight line runs from the eye to a screen an arm away. "
-       "A long solid green sight line rises over the screen, through a window, to a small tree on the horizon.")
+       "A long solid green sight line rises over the screen, through a window, to a tree on the horizon.")
 
 FLOOR = 800
 FX, H = 170, 240
@@ -32,10 +32,11 @@ def draw():
     hz = 380
     b += line(wx0 + 4, hz, wx1 - 4, hz, MUTE, HAIR)
     tx = 905
-    b += poly([(tx - 18, hz), (tx, hz - 44), (tx + 18, hz)], W, 5, close=True, fill=W)
+    b += line(tx, hz, tx, hz - 26, W, MID)
+    b += poly([(tx - 34, hz - 26), (tx, hz - 110), (tx + 34, hz - 26)], W, MID, close=True, fill=W)
     # sight lines
     b += line(ex, ey, sx - 18, ey, R, BOLD, dash=True)
-    b += line(ex, ey - 8, tx - 10, hz - 30, G, BOLD)
+    b += line(ex, ey - 8, tx - 40, hz - 60, G, BOLD)
     b += label(sx + 40, ey + 11, "50 cm", R, anchor="start")
-    b += label(tx, hz + 60, "20 m", G)
+    b += label(tx - 60, hz + 60, "20 m", G, anchor="end")
     return b

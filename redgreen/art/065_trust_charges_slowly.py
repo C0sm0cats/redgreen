@@ -2,25 +2,25 @@
 from redgreen.draw import *
 
 TITLE = "Trust charges slowly"
-CAPTION = "Months to fill, one afternoon to empty."
+CAPTION = "One broken promise sends the count back to zero."
 THEME = "teams"
-ALT = ("A staircase of fourteen small solid green steps climbs from the bottom left to near the top right. "
-       "From the top step a dashed red line drops straight back down to the baseline.")
+ALT = ("Two batteries. Top: fourteen solid green cells fill it, labelled 14 kept. "
+       "Bottom: the same battery drained: one dashed red outline where the cells were, labelled 1 broken, 0 left.")
+
+
+def battery(y):
+    """A battery outline, top-left corner at (110, y)."""
+    return rect(110, y, 760, 190, W, MID, r=18) + rect(870, y + 60, 36, 70, W, MID, fill=W, r=6)
 
 
 def draw():
-    base, x0, x1, top = 760, 110, 750, 290
-    steps = 14
-    sw, sh = (x1 - x0) / steps, (base - top) / steps
-    pts = [(x0, base)]
-    for i in range(steps):
-        y = base - (i + 1) * sh
-        pts += [(x0 + i * sw, y), (x0 + (i + 1) * sw, y)]
-    b = line(X0 + 3, base, X1 - 3, base, MUTE, HAIR)
-    b += poly(pts, G, BOLD)
-    b += line(x1, top, x1, base - 6, R, BOLD, dash=True)
-    b += dim(x0, 815, x1, 815)
-    b += label((x0 + x1) / 2, 829, "14 months", MUTE)
-    b += label(250, 540, "earned", G)
-    b += label(x1 + 26, 540, "1 afternoon", R, anchor="start")
+    # Charged one kept promise at a time.
+    b = battery(250)
+    for i in range(14):
+        b += rect(132 + i * 52, 272, 40, 146, G, MID, fill=G)
+    b += label(110, 490, "14 kept", G, anchor="start")
+    # One broken promise later: empty.
+    b += battery(560)
+    b += rect(132, 582, 716, 146, R, MID, dash=True)
+    b += label(110, 800, "1 broken · 0 left", R, anchor="start")
     return b

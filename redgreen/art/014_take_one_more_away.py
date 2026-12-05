@@ -4,13 +4,13 @@ import math
 from redgreen.draw import *
 
 TITLE = "Take one more away"
-CAPTION = "It is finished when removing anything else breaks it."
+CAPTION = "Nine of the twelve parts were holding nothing up."
 THEME = "craft"
 ALT = ("Two stone arches of three stones each. The white one on the left is smothered in dashed red props, "
        "braces, buttresses, a cap, a roof and a pennant. The one on the right is solid green: three stones, nothing else.")
 
-GROUND = 800
-RO, RI = 185, 104  # outer and inner radius of the arch
+GROUND = 770
+RO, RI = 190, 107  # outer and inner radius of the arch
 
 
 def pt(cx, r, a):
@@ -36,20 +36,20 @@ def extras(cx, color, w, dash):
     s = rect(cx - 20, GROUND - RI + 8, 40, RI - 8, color, w, dash)                       # centre prop
     for k in (-1, 1):
         s += line(cx + k * (RI - 10), GROUND, cx + k * 28, GROUND - RI + 24, color, w, dash)   # braces
-        s += rect(cx + k * (RO + 36) - 22, GROUND - 104, 44, 104, color, w, dash)        # buttresses
+        s += rect(cx + k * (RO + 30) - 20, GROUND - 110, 40, 110, color, w, dash)        # buttresses
     top = GROUND - RO
     s += rect(cx - 54, top - 58, 108, 50, color, w, dash)                                # cap
     s += poly([(cx - 76, top - 58), (cx, top - 118), (cx + 76, top - 58)], color, w, dash)  # roof
-    s += line(cx, top - 128, cx, top - 330, color, w, dash)                               # spire
-    s += poly([(cx, top - 330), (cx + 76, top - 300), (cx, top - 270)], color, w, dash, close=True)  # pennant
+    s += line(cx, top - 128, cx, top - 350, color, w, dash)                               # spire
+    s += poly([(cx, top - 350), (cx + 76, top - 318), (cx, top - 286)], color, w, dash, close=True)  # pennant
     return s
 
 
 def draw():
-    left, right = 327, 806
+    left, right = 325, 805
     b = line(X0 + 3, GROUND, X1 - 3, GROUND, MUTE, HAIR)
     b += extras(left, R, MID, True) + arch(left, W)
     b += arch(right, G)
-    b += label(left, 846, "3 stones + 9 extras", R)
-    b += label(right, 846, "3 stones · 0 spare", G)
+    b += label(left, 830, "3 stones + 9 extras", R)
+    b += label(right, 830, "3 stones · 0 spare", G)
     return b

@@ -8,17 +8,17 @@ ALT = ("A week of seven columns, twice. Top: seven tall dashed red outlines, pla
        "totalling 0. Bottom: seven short solid green bars, done 10 minutes, stacking up to a tall 70 total.")
 
 K = 3.2            # px per minute
-XS = [130 + i * 80 for i in range(7)]
-BAR = 46
+XS = [120 + i * 82 for i in range(7)]
+BAR = 54
 TOTAL_X = 860
 
 
 def draw():
     b = ""
     # The trap: the hour that keeps not happening.
-    base = 450
+    base = 470
     for x in XS:
-        b += poly([(x, base), (x, base - 60 * K), (x + BAR, base - 60 * K), (x + BAR, base)], R, MID, dash=True)
+        b += rect(x, base - 60 * K, BAR, 60 * K - 8, R, MID, dash=True, r=6)
     b += line(X0 + 20, base, 690, base, MUTE, HAIR)
     b += label(XS[0] - 6, base - 60 * K - 26, "planned 60", R, anchor="start")
     b += arrow(724, base - 40, 780, base - 40, MUTE, HAIR)

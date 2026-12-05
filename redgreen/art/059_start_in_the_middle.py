@@ -22,7 +22,7 @@ def row(i):
 
 def draw():
     # The trap: waiting for the perfect opening, with nothing yet to open.
-    lx = 95
+    lx = 85
     b = page(lx)
     b += line(lx + 40, row(0) - 20, lx + 40, row(0) + 20, W, MID)  # the cursor
     b += line(lx + 66, row(0), lx + 40 + WIDTHS[0], row(0), R, BOLD, dash=True)
@@ -30,12 +30,12 @@ def draw():
         b += line(lx + 40, row(i), lx + 40 + WIDTHS[i], row(i), DIM, HAIR)
     b += label(lx + PAGE_W / 2, 820, "line 1 · 2 hours", R)
     # What works: begin where it is easy, come back for the opening.
-    rx = 565
+    rx = 590
     b += page(rx)
     for i in range(1, ROWS):
         b += line(rx + 40, row(i), rx + 40 + WIDTHS[i], row(i), W, MID)
     b += dot(rx + 40, row(3), 15, W)
-    b += label(rx - 22, row(3) + 11, "start", MUTE, anchor="end")
+    b += label(rx - 26, row(3) + 11, "start", MUTE, anchor="end")
     b += line(rx + 40, row(0), rx + 40 + WIDTHS[0], row(0), G, BOLD)
     b += arrow(rx + PAGE_W + 26, row(ROWS - 1), rx + PAGE_W + 26, row(0), G, MID, bend=34)
     b += label(rx + PAGE_W / 2, 820, "line 1 · written last", G)

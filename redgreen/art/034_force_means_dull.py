@@ -15,9 +15,9 @@ def draw():
     b = line(X0 + 10, FLOOR, X1 - 10, FLOOR, W, MID)
     # The trap: a blunt edge and all the force in the world.
     lx = 290
-    b += poly([(lx - 160, FLOOR), (lx - 160, TOP), (lx - 14, TOP), (lx, TOP + 12), (lx + 14, TOP),
+    b += poly([(lx - 160, FLOOR), (lx - 160, TOP), (lx - 34, TOP), (lx - 26, TOP + 14), (lx + 26, TOP + 14), (lx + 34, TOP),
                (lx + 160, TOP), (lx + 160, FLOOR)], W, MID)
-    b += poly([(lx - 95, 400), (lx + 95, 400), (lx, TOP + 4)], R, BOLD, dash=True, close=True)
+    b += poly([(lx - 95, 400), (lx + 95, 400), (lx + 26, TOP + 2), (lx - 26, TOP + 2)], R, BOLD, dash=True, close=True)
     b += arrow(lx, 214, lx, 372, R, 16, dash=True)
     b += label(lx + 50, 270, "dull", R, anchor="start")
     b += label(lx + 50, 322, "80 kg", MUTE, anchor="start")

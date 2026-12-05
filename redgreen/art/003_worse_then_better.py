@@ -18,7 +18,7 @@ def draw():
     b += path(f"M350 {base} C420 {base} 440 690 520 690 C650 690 760 300 970 262", G, BOLD)
     b += dot(350, base, 17, W)
     b += label(350, base - 40, "switch", MUTE)
-    b += label(520, 748, "the dip", MUTE)
+    b += label(520, 748, "6 weeks worse", MUTE)
     b += label(970, base + 62, "old habit", R, anchor="end")
     b += label(770, 330, "new technique", G, anchor="end")
     return b

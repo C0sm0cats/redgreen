@@ -27,13 +27,13 @@ def draw():
     b += domino(270, 64, 160, W, rotate=24)
     b += label(230, 842, "1st", MUTE)
     # Where most people stop thinking.
-    b += line(360, 330, 360, GROUND - 24, R, MID, dash=True)
-    b += label(360, 290, "thinking stops", R)
+    b += line(385, 330, 385, GROUND - 24, R, MID, dash=True)
+    b += label(385, 290, "thinking stops", R)
     # What follows anyway.
-    b += domino(540, 90, 240, G)
+    b += domino(560, 90, 240, G)
     b += domino(860, 130, 360, G)
-    b += arrow(330, 600, 436, 530, G, MID, bend=-14)
-    b += arrow(560, 520, 708, 420, G, MID, bend=-22)
-    b += label(495, 842, "2nd", G)
+    b += arrow(425, 585, 452, 528, G, MID, bend=-10)
+    b += arrow(580, 520, 708, 420, G, MID, bend=-22)
+    b += label(515, 842, "2nd", G)
     b += label(795, 842, "3rd", G)
     return b

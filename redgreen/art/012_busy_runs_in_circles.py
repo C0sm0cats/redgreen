@@ -18,19 +18,19 @@ def head(a, color):
     t = math.radians(a)
     x, y = CXL + RL * math.sin(t), CYL - RL * math.cos(t)
     dx, dy = math.cos(t), math.sin(t)  # clockwise tangent
-    h = 36
+    h = 28
     return poly([(x - h * dx - h * 0.8 * dy, y - h * dy + h * 0.8 * dx), (x, y),
                  (x - h * dx + h * 0.8 * dy, y - h * dy - h * 0.8 * dx)], color, 9)
 
 
 def draw():
     b = ""
-    for a0, a1 in ((101, 170), (190, 260), (280, 350), (370, 436)):  # four quarters, back into the dot
+    for a0, a1 in ((101, 170), (190, 260), (280, 350), (370, 425)):  # four quarters, back into the dot
         b += arc(CXL, CYL, RL, a0, a1 - 6, R, BOLD, dash=True) + head(a1, R)
     b += label(CXL, CYL - 8, "40 laps", R)
-    b += label(CXL, CYL + 46, "0 m", MUTE)
-    b += arrow(SX + 34, SY, 855, SY, G, BOLD)
+    b += label(CXL, CYL + 46, "0 m", R)
+    b += arrow(SX + 44, SY, 855, SY, G, BOLD)
     b += flag(900, SY, 160, W)
     b += dot(SX, SY, 22, W)
-    b += label(700, SY - 50, "1 trip · 400 m", G)
+    b += label(705, SY - 62, "1 trip · 400 m", G)
     return b

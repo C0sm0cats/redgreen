@@ -7,10 +7,10 @@ THEME = "life"
 ALT = ("A floor plan. A long corridor with six doors swung open in dashed red, a white figure standing in the middle "
        "of it. At its end, one solid green door is shut on a room where a green figure sits working at a desk.")
 
-TOP, BOT = 430, 620   # corridor walls
+TOP, BOT = 410, 640   # corridor walls
 END = 650             # corridor meets the room
 GAP = 92              # door width
-H = 160
+H = 190
 
 
 def wall(xs, y):
@@ -27,7 +27,7 @@ def open_door(gx, y, up):
     s = -1 if up else 1
     leaf = line(gx, y, gx, y + s * GAP, R, MID, dash=True)
     a0, a1 = (0, 90) if up else (180, 90)
-    return leaf + arc(gx, y, GAP, a0, a1, R, HAIR, dash=True)
+    return leaf + arc(gx, y, GAP, a0, a1, R, MID, dash=True)
 
 
 def draw():
@@ -40,7 +40,7 @@ def draw():
     # The trap: every door open, so the corridor is where you stay.
     b += fig(346, BOT - 10, "stand", H, W)
     # What works: one door shut, and a life behind it.
-    y0, x1, y1 = 300, 990, 760
+    y0, x1, y1 = 360, 990, 760
     b += poly([(END, TOP), (END, y0), (x1, y0), (x1, y1), (END, y1), (END, BOT)], W, MID)
     b += line(END, TOP, END, BOT, G, BOLD)
     fx, floor = 770, y1 - 10

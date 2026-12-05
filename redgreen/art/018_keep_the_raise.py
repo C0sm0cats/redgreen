@@ -2,9 +2,9 @@
 from redgreen.draw import *
 
 TITLE = "Keep the raise"
-CAPTION = "Income is the line. Freedom is the gap beneath it."
+CAPTION = "Income is the line. What you keep is the gap under it."
 THEME = "money"
-ALT = ("A chart over years. Income rises as a thick white line. A dashed red spending line rises glued just "
+ALT = ("A chart over years. Income rises as a white line. A thick dashed red spending line rises glued just "
        "beneath it. A solid green spending line stays almost flat, and the widening gap above it is "
        "measured and labelled kept.")
 
@@ -19,15 +19,16 @@ def income(x):
 
 def draw():
     b = line(AX, AY, X_END + 20, AY, MUTE, HAIR) + line(AX, AY, AX, 250, MUTE, HAIR)
-    xs = list(range(AX + 10, X_END + 1, 10))
-    b += poly([(x, income(x)) for x in xs], W, BOLD)
-    b += poly([(x, income(x) + 30) for x in xs], R, MID, dash=True)
-    green = lambda x: income(AX) + 30 - 40 * (x - AX) / (X_END - AX)
+    xs = list(range(AX + 10, 941, 10))
+    b += poly([(x, income(x)) for x in xs], W, MID)
+    b += poly([(x, income(x) + 44) for x in xs], R, BOLD, dash=True)
+    green = lambda x: income(AX) + 44 - 40 * (x - AX) / (X_END - AX)
     b += poly([(x, green(x)) for x in xs], G, BOLD)
-    b += dim(X_END - 70, green(X_END - 70) - 24, X_END - 70, income(X_END - 70) + 24, G, MID)
-    b += label(X_END - 50, (green(X_END) + income(X_END)) / 2 + 40, "kept", G, anchor="start")
-    b += label(560, income(560) - 34, "income", W, anchor="end")
-    b += label(560, income(560) + 86, "spent it all", R, anchor="start")
+    b += dot(AX + 10, income(AX + 10) + 44, 14, W)
+    b += dim(978, green(940), 978, income(940), G, MID)
+    b += label(955, (green(940) + income(940)) / 2 + 11, "kept", G, anchor="end")
+    b += label(440, income(440) - 56, "income", W)
+    b += label(700, 615, "spent it all", R)
     b += label(560, green(560) + 56, "spent the same", G)
     b += label(X_END + 20, AY + 46, "years", MUTE, anchor="end")
     return b

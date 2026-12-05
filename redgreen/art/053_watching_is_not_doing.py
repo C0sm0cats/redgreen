@@ -5,7 +5,7 @@ TITLE = "Watching is not doing"
 CAPTION = "Ten tutorials in, you have learned to watch tutorials."
 THEME = "learning"
 ALT = ("Left: a seated figure faces a cascade of ten dashed red video windows. Right: a standing figure rests "
-       "a hand on a small, slightly crooked solid green shed they built.")
+       "a hand on a small solid green shed they built.")
 
 GROUND = 790
 
@@ -13,20 +13,20 @@ GROUND = 790
 def screens():
     b = ""
     for i in range(10):
-        x, y = 205 + i * 18, 330 + i * 24
+        x, y = 175 + i * 18, 300 + i * 24
         b += rect(x, y, 140, 100, R, MID, dash=True, fill=BG)
-    x, y = 205 + 162, 330 + 216
+    x, y = 175 + 162, 300 + 216
     b += poly([(x + 54, y + 30), (x + 54, y + 70), (x + 88, y + 50)], R, MID, close=True, fill=R)
     return b
 
 
 def shed():
-    # A small shed, built by hand: walls a little out of square, the roof set down off-centre.
-    walls = [(760, GROUND), (948, GROUND), (942, 600), (764, 588)]
-    roof = [(738, 594), (852, 470), (968, 606)]
-    door = [(818, GROUND), (870, GROUND), (868, 690), (819, 687)]
+    # A small shed, built by hand.
+    walls = [(760, GROUND), (948, GROUND), (948, 594), (760, 594)]
+    roof = [(738, 594), (854, 470), (970, 594)]
+    door = [(826, GROUND), (882, GROUND), (882, 688), (826, 688)]
     return (poly(walls, G, MID, close=True, fill=G) + poly(roof, G, MID, close=True, fill=G)
-            + line(748, 596, 960, 604, BG, MID) + poly(door, BG, MID, close=True, fill=BG))
+            + line(748, 600, 960, 600, BG, MID) + poly(door, BG, MID, close=True, fill=BG))
 
 
 def draw():

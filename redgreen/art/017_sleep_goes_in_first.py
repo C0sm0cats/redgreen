@@ -2,7 +2,7 @@
 from redgreen.draw import *
 
 TITLE = "Sleep goes in first"
-CAPTION = "Schedule it first. What is left is never eight hours."
+CAPTION = "Whatever is left at midnight is never eight hours."
 THEME = "health"
 ALT = ("Two 24-hour bars. Top: white blocks of the day fill the bar first and sleep is a thin dashed red "
        "sliver at the end, 5 hours. Bottom: an 8-hour solid green sleep block comes first and the day fits "

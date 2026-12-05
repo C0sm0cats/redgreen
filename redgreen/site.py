@@ -254,6 +254,24 @@ def feed(arts, dates, size=20):
 '''
 
 
+def redirects(root):
+    """Old page ids that must keep working after a retitle: redgreen/redirects.txt, one `old-id new-id` per line."""
+    path = os.path.join(root, "redgreen", "redirects.txt")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [tuple(row.split()) for row in f if row.strip() and not row.startswith("#")]
+
+
+def moved(new_id):
+    """A tiny page that sends an old address to the new one, and tells search engines where it went."""
+    url = f"{BASE}{new_id}/"
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved · {NAME}</title>'
+            f'<link rel="canonical" href="{url}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={url}"></head>'
+            f'<body><p>This illustration moved to <a href="{url}">{url}</a>.</p></body></html>\n')
+
+
 def shrink(paths):
     """Rewrite PNGs in place with a 256-colour palette, about 60% smaller. Returns False if ImageMagick is missing.
 
@@ -325,5 +343,11 @@ def build(arts, root, images, out, renderer):
           + foot(BASE))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{BASE}{p}</loc></url>\n" for p in [""] + [a.id + "/" for a in wall]) + "</urlset>\n")
+    ids = {a.id for a in arts}
+    for old, new in redirects(root):
+        if old in ids or new not in ids:
+            raise SystemExit(f"redgreen/redirects.txt: {old} -> {new} must go from a free id to an existing one")
+        os.makedirs(os.path.join(out, old))
+        write(os.path.join(old, "index.html"), moved(new))
     write("feed.xml", feed(wall, added_dates(root)))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")

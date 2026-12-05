@@ -2,7 +2,7 @@
 from redgreen.draw import *
 
 TITLE = "Ask the new person"
-CAPTION = "After three months, nobody sees the mess any more."
+CAPTION = "After ninety days inside, the tilt feels level."
 THEME = "teams"
 ALT = ("A room drawn tilted ten degrees in dashed red, with three white figures inside leaning with it. "
        "In the doorway on the right, one green figure stands perfectly upright next to a vertical guide.")
@@ -35,8 +35,8 @@ def draw():
     # Plumb line against the room's corner.
     cx, cy = r(0, -h)
     b += line(cx, cy, cx, oy, MUTE, HAIR)
-    b += arc(cx, cy, 200, 180 - TILT, 180, MUTE, HAIR)
-    b += label(cx + 30, cy + 250, "10°", MUTE, anchor="start")
+    b += arc(cx, cy, 130, 180 - TILT, 180, MUTE, HAIR)
+    b += label(cx + 30, cy + 150, "10°", MUTE, anchor="start")
     b += label(330, 250, "day 90", R)
     b += label(nx + 40, ny + 52, "day 1", G)
     return b

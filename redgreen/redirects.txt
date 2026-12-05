@@ -1,0 +1,8 @@
+# Pages that moved after a retitle: old-id new-id. The old address redirects to the new page.
+010-enough-is-a-decision 010-enough-is-a-flag-you-plant
+020-which-doors-lock-behind 020-doors-that-lock-behind-you
+002-every-hire-adds-lines 002-every-hire-costs-an-hour
+047-empty-the-cup-daily 047-sleep-likes-a-schedule
+056-small-changes-small-fires 056-small-diff-short-search
+066-name-it-what-it-does 066-name-it-what-it-holds
+079-write-hot-cut-cold 079-finish-it-then-fix-it

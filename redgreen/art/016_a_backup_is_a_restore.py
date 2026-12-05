@@ -4,10 +4,10 @@ import math
 from redgreen.draw import *
 
 TITLE = "A backup is a restore"
-CAPTION = "You do not have a backup until you have restored one."
+CAPTION = "An unrestored backup is a hope with a file name."
 THEME = "engineering"
-ALT = ("Left: a sealed box drawn in dashed red, labelled backup, with a question mark made of dots inside. "
-       "Right: a white server and a backup box joined in a loop: a white arrow down into the box, a solid "
+ALT = ("Left: a sealed box drawn in dashed red, labelled backup and never restored, a dotted question mark inside. "
+       "Right: a server and a backup box in a loop: a white arrow down into the box, a solid "
        "green arrow back up into the running server, and a green tick.")
 
 
@@ -32,11 +32,11 @@ def question(cx, cy, s=1.0):
 
 def draw():
     # The trap: written every night, never opened.
-    bx, by, bw, bh = 100, 300, 300, 430
+    bx, by, bw, bh = 110, 380, 280, 300
     b = rect(bx, by, bw, bh, R, BOLD, dash=True, r=10)
-    b += label(bx + bw / 2, by + 74, "backup", R)
-    b += question(bx + bw / 2, by + 260)
-    b += label(bx + bw / 2, 800, "never restored", MUTE)
+    b += question(bx + bw / 2, by + bh / 2 - 20, 0.75)
+    b += label(bx + bw / 2, by - 30, "backup", R)
+    b += label(bx + bw / 2, 800, "never restored", R)
     # What works: out and back in, on a schedule.
     sx, sy = 620, 250
     b += server(sx, sy)
@@ -45,6 +45,6 @@ def draw():
     b += label(kx + kw / 2, ky + kh / 2 + 11, "backup", W, bg=False)
     b += arrow(sx - 10, sy + 150, kx - 16, ky + 40, W, MID, bend=50)
     b += arrow(kx + kw + 16, ky + 40, sx + 240, sy + 150, G, BOLD, bend=50)
-    b += check(950, 500, 64, G, BOLD)
+    b += check(930, 330, 90, G, BOLD)
     b += label(kx + kw / 2, 800, "restored weekly", G)
     return b

@@ -4,7 +4,7 @@ import math
 from redgreen.draw import *
 
 TITLE = "Reply tomorrow"
-CAPTION = "Anger has a half-life. Use it."
+CAPTION = "Anger has a half-life of about one night."
 THEME = "life"
 ALT = ("An anger-over-time chart. A white curve spikes at 23:00 and decays towards zero overnight. A red cross "
        "and dashed red line mark a reply sent at the peak; a green tick marks one sent at 09:00, low on the tail.")

@@ -23,14 +23,14 @@ def draw():
                for t in [i / 24 for i in range(25)]]
         b += poly(pts, R, BOLD, dash=True)
     b += label(LEFT, 470, "freehand", R, anchor="start")
-    b += label(RIGHT, 470, "5 cuts · 5 widths", MUTE, anchor="end")
+    b += label(RIGHT, 470, "5 cuts · 6 widths", MUTE, anchor="end")
     # The jig: one rail, built once, that every cut starts from.
-    b += rect(LEFT - 20, bot - 56, RIGHT - LEFT + 40, 34, W, MID, fill=W)
+    b += rect(LEFT - 20, bot - 74, RIGHT - LEFT + 40, 48, W, MID, fill=W)
     b += rect(LEFT, bot, RIGHT - LEFT, PH, W, MID)
     for i in range(5):
         x = LEFT + (RIGHT - LEFT) * (i + 1) / 6
-        b += rect(x - 14, bot - 58, 28, 38, BG, HAIR, fill=BG)  # a slot in the rail
-        b += line(x, bot - 52, x, bot + PH + 22, G, BOLD)
+        b += rect(x - 14, bot - 76, 28, 52, BG, HAIR, fill=BG)  # a slot in the rail
+        b += line(x, bot - 70, x, bot + PH + 22, G, BOLD)
     b += label(LEFT, 820, "on a jig", G, anchor="start")
     b += label(RIGHT, 820, "5 cuts · 1 width", MUTE, anchor="end")
     return b

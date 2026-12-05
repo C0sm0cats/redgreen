@@ -6,24 +6,26 @@ from redgreen.draw import *
 TITLE = "Rest is where it grows"
 CAPTION = "Training is the request. Recovery is the delivery."
 THEME = "health"
-ALT = ("A fitness-over-time chart. A solid green line dips after each of four sessions, then recovers each time "
-       "above where it started, climbing. A dashed red line drops a step at every session, with no recovery between, and stairs steadily down.")
+ALT = ("A fitness-over-time chart. A solid green line dips at each of four sessions, then recovers above where it "
+       "started, climbing. A dashed red line, training twice as often with no rest, steps down eight times.")
 
-LEFT, RIGHT, START, DROP = 150, 970, 520, 32
+LEFT, RIGHT, START = 150, 970, 490
+STEP = (RIGHT - LEFT) / 4          # one green session every STEP px; red trains twice as often
+DIP, GAIN, DROP = 45, 50, 28       # green dips then recovers higher; red only drops
 
 
-def cycles(width, drop, gain, count):
-    """A dip at each session, then an eased recovery to `gain` above the previous level."""
+def cycles():
+    """A dip at each session, then an eased recovery to GAIN above the previous level."""
     pts, level, x0 = [(LEFT, START)], START, LEFT
-    for _ in range(count):
-        fall = width * 0.14
-        low = level + drop
+    for _ in range(4):
+        fall = STEP * 0.14
+        low = level + DIP
         pts.append((x0 + fall, low))
-        top = level - gain
+        top = level - GAIN
         for i in range(1, 13):
             t = i / 12
-            pts.append((x0 + fall + (width - fall) * t, low + (top - low) * (0.5 - 0.5 * math.cos(math.pi * t))))
-        level, x0 = top, x0 + width
+            pts.append((x0 + fall + (STEP - fall) * t, low + (top - low) * (0.5 - 0.5 * math.cos(math.pi * t))))
+        level, x0 = top, x0 + STEP
     return pts
 
 
@@ -31,12 +33,15 @@ def draw():
     b = poly([(130, 240), (130, 790), (990, 790)], MUTE, HAIR)
     b += label(150, 262, "fitness", MUTE, anchor="start", bg=False)
     b += label(990, 838, "time", MUTE, anchor="end", bg=False)
-    # Session after session: each one takes a little, nothing gives it back.
-    stairs, step = [(LEFT, START)], (RIGHT - LEFT) / 6
-    for i in range(1, 7):
-        stairs += [(LEFT + i * step, START + (i - 1) * DROP), (LEFT + i * step, START + i * DROP)]
-    b += poly(stairs[:-1], R, BOLD, dash=True)
-    b += poly(cycles((RIGHT - LEFT) / 4, 80, 50, 4), G, BOLD)
-    b += label(RIGHT, START + 6 * DROP + 56, "no rest", R, anchor="end")
-    b += label(RIGHT, 300, "train, then rest", G, anchor="end")
+    # No rest: twice the sessions, each takes its toll and nothing gives it back.
+    stairs = []
+    for k in range(8):
+        x = LEFT + k * STEP / 2
+        stairs += [(x, START + k * DROP), (x, START + (k + 1) * DROP)]
+    stairs.append((RIGHT, START + 8 * DROP))
+    b += poly(stairs, R, BOLD, dash=True)
+    b += poly(cycles(), G, BOLD)
+    b += dot(LEFT, START, 14, W)
+    b += label(RIGHT, 770, "8 sessions · no rest", R, anchor="end")
+    b += label(170, 330, "4 sessions · rest", G, anchor="start")
     return b

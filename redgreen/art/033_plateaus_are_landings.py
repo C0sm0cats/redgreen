@@ -16,7 +16,7 @@ def draw():
     b = poly([(ox, 240), (ox, oy), (990, oy)], MUTE, HAIR)
     b += label(150, 262, "skill", MUTE, anchor="start", bg=False)
     b += label(990, 848, "time", MUTE, anchor="end", bg=False)
-    x, y = 150, 780
+    x, y = 150, 740
     pts = [(x, y)]
     corners = []
     for i, f in enumerate(FLATS):
@@ -26,11 +26,12 @@ def draw():
         if i < len(FLATS) - 1:
             y -= RISE
             pts.append((x, y))
-    b += line(150, 780, 590, 250, R, BOLD, dash=True)
+    b += line(150, 740, 560, 250, R, BOLD, dash=True)
     b += poly(pts, G, BOLD)
+    b += dot(150, 740, 14, W)
     fx = corners[1][0] + 105
-    b += fig(fx, 580 - 6, "stand", 160)
-    b += label(fx, 640, "plateau", MUTE)
-    b += label(612, 268, "expected", R, anchor="start")
+    b += fig(fx, 540 - 6, "stand", 160)
+    b += label(fx, 600, "loading", MUTE)
+    b += label(582, 268, "expected", R, anchor="start")
     b += label(x, y + 62, "actual", G, anchor="end")
     return b

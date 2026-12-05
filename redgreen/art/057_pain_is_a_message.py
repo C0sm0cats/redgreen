@@ -2,7 +2,7 @@
 from redgreen.draw import *
 
 TITLE = "Pain is a message"
-CAPTION = "Silencing the alarm does not put out the fire."
+CAPTION = "A painkiller is a mute button, not a repair."
 THEME = "health"
 ALT = ("Left: a white alarm bell struck through with a red cross, and below it a dashed red flame still burning. "
        "Right: the same bell ringing in green, a green arrow down to the flame, now a grey outline under a tick.")
@@ -35,7 +35,7 @@ def draw():
     b = line(CX, 250, CX, 800, DIM, HAIR)
     # Muted: the bell is quiet, the fire is not.
     b += bell(LX, 250)
-    b += cross(LX, 335, 210, R, BOLD)
+    b += cross(LX, 335, 170, R, BOLD)
     b += flame(LX, FLAME_Y, R, dash=True, w=BOLD)
     b += flame(LX, FLAME_Y - 14, R, pts=CORE, fill=R)
     b += label(LX, 842, "still burning", R)

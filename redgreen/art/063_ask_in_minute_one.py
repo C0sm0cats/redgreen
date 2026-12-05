@@ -2,10 +2,10 @@
 from redgreen.draw import *
 
 TITLE = "Ask in minute one"
-CAPTION = "Asking is cheapest before they assume you know."
+CAPTION = "Thirty seconds now, or three days redone in week six."
 THEME = "learning"
 ALT = ("A timeline with a row of cost bars that grow from left to right. At minute one, a green question mark "
-       "over a tiny green bar. At week six, a dashed red question mark over a towering dashed red bar.")
+       "over a tiny green bar. At week six, a red question mark over a towering dashed red bar.")
 
 BASE = 760
 BW = 64
@@ -29,12 +29,12 @@ def draw():
     for x, h in zip(xs[1:], hs[1:]):
         b += rect(x - BW / 2, BASE - h, BW, h, DIM, HAIR, fill=DIM)
     b += rect(xs[0] - BW / 2, BASE - hs[0], BW, hs[0], G, HAIR, fill=G)
-    b += qmark(xs[0], BASE - hs[0] - 200, 160, G)
+    b += qmark(xs[0], BASE - hs[0] - 240, 200, G)
     big = 890
-    b += rect(big - BW / 2, 440, BW, BASE - 440 - 4, R, MID, dash=True)
-    b += qmark(big, 230, 160, R, dash=True)
+    b += rect(big - BW / 2, 450, BW, BASE - 450 - 4, R, MID, dash=True)
+    b += qmark(big, 216, 200, R)
     b += label(xs[0], 812, "minute 1", MUTE)
     b += label(big, 812, "week 6", MUTE)
-    b += label(xs[0] - 44, 508, "30 seconds", G, anchor="start")
-    b += label(big - 58, 470, "3 days redone", R, anchor="end")
+    b += label(xs[0] - 44, 468, "30 seconds", G, anchor="start")
+    b += label(big - 58, 482, "3 days redone", R, anchor="end")
     return b

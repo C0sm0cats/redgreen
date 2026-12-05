@@ -20,20 +20,37 @@ def toward(a, b, cut):
     return x1 + ux * cut, y1 + uy * cut, x2 - ux * cut, y2 - uy * cut
 
 
+def pointer(x, y, target, h=H):
+    """A standing figure whose front arm points straight at `target`. Returns (svg, hand, unit vector)."""
+    flip = target[0] < x
+    j = joints(x, y, "stand", h, flip=flip)
+    (nx, ny), (hx, hy) = j["neck"], j["hip"]
+    sx, sy = nx + (hx - nx) * 0.10, ny + (hy - ny) * 0.10
+    d = math.hypot(target[0] - sx, target[1] - sy)
+    ux, uy = (target[0] - sx) / d, (target[1] - sy) / d
+    hand = (sx + ux * 0.30 * h, sy + uy * 0.30 * h)
+    w = h / 20
+    out = poly([j["hip"], j["neck"]], W, w)
+    out += poly([(sx, sy), j["elbow_back"], j["hand_back"]], W, w)
+    out += poly([(sx, sy), hand], W, w)
+    for side in ("back", "front"):
+        out += poly([j["hip"], j[f"knee_{side}"], j[f"foot_{side}"]], W, w)
+    return out + dot(*j["head"], 0.105 * h, W), hand, (ux, uy)
+
+
 def draw():
     b = line(CX, 240, CX, 800, DIM, HAIR)
-    # The trap: a ring of blame, every arrow lands on a person.
-    cx, cy, rx, ry = 300, 575, 180, 185
-    feet = [(cx + rx * math.sin(math.radians(a)), cy - ry * math.cos(math.radians(a))) for a in range(0, 360, 72)]
+    # The trap: a ring of blame, every arm and arrow aimed at a person.
+    cx = 300
+    # A loop, laid out so no arm has to point straight up through its own head.
+    cy, rx, ry = 610, 210, 150
+    feet = [(cx + rx * math.sin(math.radians(a)), cy - ry * math.cos(math.radians(a))) for a in (330, 30, 90, 180, 270)]
+    chest = [(x, y - 0.52 * H) for x, y in feet]
     for i, (x, y) in enumerate(feet):
-        nx, ny = feet[(i + 1) % 5]
-        flip = nx < x
-        b += fig(x, y, "point", H, W, flip=flip)
-        hx, hy = joints(x, y, "point", H, flip=flip)["hand_front"]
-        tx, ty = nx + (34 if hx > nx else -34), ny - 0.6 * H
-        x1, y1, _, _ = toward((hx, hy), (tx, ty), 14)
-        _, _, x2, y2 = toward((hx, hy), (tx, ty), 16)
-        b += arrow(x1, y1, x2, y2, R, MID, dash=True)
+        tx, ty = chest[(i + 1) % 5]
+        body, (hx, hy), (ux, uy) = pointer(x, y, (tx, ty))
+        b += body
+        b += arrow(hx + ux * 14, hy + uy * 14, tx - ux * 40, ty - uy * 40, R, MID, dash=True)
     b += label(cx, 840, "five targets", R)
     # What works: the same five, one target.
     bx, by, s = 790, 440, 104

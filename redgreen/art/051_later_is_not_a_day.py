@@ -2,7 +2,7 @@
 from redgreen.draw import *
 
 TITLE = "Later is not a day"
-CAPTION = "If it has no date, it has no chance."
+CAPTION = "Eight things filed under later. One got a Thursday."
 THEME = "life"
 ALT = ("A week planner with seven columns, Monday to Sunday. One solid green card sits in the Thursday column. "
        "Beside the planner, a leaning pile of eight dashed red cards labelled later.")

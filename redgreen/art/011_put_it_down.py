@@ -37,14 +37,14 @@ def draw():
     top, bottom = 478, 796
     # The trap: the same kilo, held longer and longer.
     b = line(X0 + 3, top, X1 - 3, top, MUTE, HAIR)
-    for x, lean, droop, when in ((170, 0, 0, "day 1"), (480, 15, 32, "year 3"), (790, 36, 70, "year 12")):
+    for x, lean, droop, when in ((170, 0, 0, "day 1"), (480, 15, 32, "year 3"), (790, 36, 52, "year 12")):
         b += holder(x, top, lean, droop)
         b += label(x - 40, top + 48, when, R, anchor="start")
     b += label(292, top - 96, "1 kg", MUTE, anchor="start")
     # What works: the same box on the ground, the figure already gone.
     b += line(X0 + 3, bottom, X1 - 3, bottom, MUTE, HAIR)
     b += box(240, bottom - BOX - 6)
-    b += arrow(330, bottom - 70, 700, bottom - 70, G, BOLD)
+    b += arrow(310, bottom - 30, 640, bottom - 30, G, MID)
     b += fig(830, bottom, "walk", H, G)
     b += label(130, bottom + 48, "put down", G, anchor="start")
     return b

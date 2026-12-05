@@ -5,7 +5,7 @@ TITLE = "The safest line"
 CAPTION = "Code you delete never breaks at three in the morning."
 THEME = "engineering"
 ALT = ("Two columns of code drawn as white bars. In the left one, three lines are grey ghosts, each marked "
-       "with a green minus in the margin. The right one is taller: four dashed red lines are added, one with a red cross.")
+       "with a green minus in the margin, and a green tick at 03:00. The right one is taller: four dashed red lines are added, one with a red cross.")
 
 IND, BAR = 38, 14
 # (indent level, length) for the original ten lines
@@ -20,10 +20,12 @@ def draw():
         x, y = left + lvl * IND, y0 + i * step
         if i in (2, 5, 6):
             b += line(x, y, x + length, y, DIM, BAR)
-            b += line(left - 62, y, left - 36, y, G, BOLD)  # diff gutter: deleted
+            b += line(left - 66, y, left - 26, y, G, BOLD)  # diff gutter: deleted
         else:
             b += line(x, y, x + length, y, W, BAR)
-    b += label(left - 62, 835, "−3 lines", G, anchor="start")
+    b += label(left - 66, 835, "−3 lines", G, anchor="start")
+    b += check(505, 532, 44, G, BOLD)
+    b += label(505, 602, "03:00", MUTE)
     # Right: the same ten lines, four more added.
     right, y0, step = 590, 250, 40
     added = {3: (2, 189), 6: (2, 146), 7: (3, 146), 11: (2, 189)}  # whole dashes

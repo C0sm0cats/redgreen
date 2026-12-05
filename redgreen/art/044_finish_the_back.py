@@ -4,47 +4,44 @@ from redgreen.draw import *
 TITLE = "Finish the back"
 CAPTION = "Care shows most where nobody is supposed to look."
 THEME = "craft"
-ALT = ("Two identical white cabinets seen from the front, each beside its back. One back is a dashed red jumble of "
-       "crooked offcuts with gaps; the other is as clean as the front, four even solid green boards.")
+ALT = ("Two embroidered patches, each shown front and back. Both fronts are white squares stitched with a diamond. "
+       "One back is a dashed red tangle of threads with two loose tails; the other is a solid "
+       "green square with the same diamond, as neat as the front.")
 
-TOP, BOT, CW = 290, 730, 180
+TOP, S = 420, 190  # top edge and size of every patch
+GAP = 36
+
+
+def diamond(x, color):
+    cx, cy, r = x + S / 2, TOP + S / 2, 58
+    return poly([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], color, BOLD, close=True)
 
 
 def front(x):
-    b = rect(x, TOP, CW, BOT - TOP, W, MID)
-    b += line(x + CW / 2, TOP, x + CW / 2, BOT, W, MID)
-    b += dot(x + CW / 2 - 18, (TOP + BOT) / 2, 8, W) + dot(x + CW / 2 + 18, (TOP + BOT) / 2, 8, W)
-    return b + legs(x, W)
+    return rect(x, TOP, S, S, W, MID) + diamond(x, W)
 
 
-def legs(x, c, dash=False):
-    return line(x + 20, BOT, x + 20, BOT + 34, c, MID, dash) + line(x + CW - 20, BOT, x + CW - 20, BOT + 34, c, MID, dash)
+def tangle(x):
+    b = rect(x, TOP, S, S, R, MID, dash=True)
+    threads = [(28, 40, 160, 150), (30, 150, 165, 50), (95, 22, 70, 168), (22, 95, 168, 110), (50, 30, 150, 170)]
+    for x1, y1, x2, y2 in threads:
+        b += line(x + x1, TOP + y1, x + x2, TOP + y2, R, MID, dash=True)
+    for tx in (60, 128):  # loose ends hanging past the edge
+        b += path(f"M{x + tx} {TOP + S - 18} q12 30 -4 {58}", R, MID, dash=True)
+    return b
 
 
-def rough(x):
-    b = rect(x, TOP, CW, BOT - TOP, R, MID, dash=True)
-    boards = [(x + 28, TOP + 20, x + 62, BOT - 150), (x + 82, TOP + 60, x + 100, BOT - 20),
-              (x + 130, TOP + 15, x + 150, TOP + 210), (x + 120, TOP + 270, x + 160, BOT - 40),
-              (x + 20, BOT - 110, x + 160, BOT - 70)]
-    for x1, y1, x2, y2 in boards:
-        b += line(x1, y1, x2, y2, R, MID, dash=True)
-    return b + legs(x, R, True)
-
-
-def clean(x):
-    b = rect(x, TOP, CW, BOT - TOP, G, MID)
-    for k in (1, 2, 3):
-        b += line(x + CW * k / 4, TOP, x + CW * k / 4, BOT, G, MID)
-    return b + legs(x, G)
+def neat(x):
+    return rect(x, TOP, S, S, G, MID) + diamond(x, G)
 
 
 def draw():
-    a, c = 88, 590
-    b = front(a) + rough(a + CW + 40) + front(c) + clean(c + CW + 40)
-    b += line(CX, 260, CX, 800, DIM, HAIR)
+    a, c = 88, 576
+    b = front(a) + tangle(a + S + GAP) + front(c) + neat(c + S + GAP)
+    b += line(CX, 330, CX, 790, DIM, HAIR)
     for x in (a, c):
-        b += label(x + CW / 2, TOP - 34, "front", MUTE)
-        b += label(x + 3 * CW / 2 + 40, TOP - 34, "back", MUTE)
-    b += label(a + 3 * CW / 2 + 40, BOT + 98, "offcuts", R)
-    b += label(c + 3 * CW / 2 + 40, BOT + 98, "finished", G)
+        b += label(x + S / 2, TOP - 40, "front", MUTE)
+        b += label(x + 3 * S / 2 + GAP, TOP - 40, "back", MUTE)
+    b += label(a + 3 * S / 2 + GAP, TOP + S + 110, "tangle", R)
+    b += label(c + 2 * S + GAP, TOP + S + 110, "as neat as the front", G, anchor="end")
     return b

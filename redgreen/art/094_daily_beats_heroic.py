@@ -2,7 +2,7 @@
 from redgreen.draw import *
 
 TITLE = "Daily beats heroic"
-CAPTION = "Twenty minutes a day outruns one heroic Sunday."
+CAPTION = "Nobody needs Monday off after twenty minutes."
 THEME = "craft"
 ALT = ("Two tracks starting at the same point. On the top one, seven small solid green hops land at 140 minutes. "
        "On the bottom one, a single huge dashed red leap lands at 120 minutes, short of the line the hops reached.")

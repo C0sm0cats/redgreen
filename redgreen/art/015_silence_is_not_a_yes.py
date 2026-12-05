@@ -5,7 +5,7 @@ TITLE = "Silence is not a yes"
 CAPTION = "Nobody objected is not everybody agreed."
 THEME = "teams"
 ALT = ("Five white figures stand in a row. Above the first, a solid green speech bubble holds a tick. "
-       "Above the other four, empty dashed red speech bubbles: nothing was said.")
+       "Above the other four, empty dashed red speech bubbles holding only a faint ghost tick.")
 
 XS = (170, 355, 540, 725, 910)
 H = 250
@@ -29,8 +29,7 @@ def draw():
         yes = i == 0
         shape, (mx, my) = bubble(x + 10, top - 20, G if yes else R, not yes)
         b += shape
-        if yes:
-            b += check(mx, my + 4, 58, G, BOLD)
+        b += check(mx, my + 4, 58, G, BOLD) if yes else check(mx, my + 4, 58, DIM, HAIR)
     b += label(XS[0], GROUND + 60, "1 yes", G)
-    b += label((XS[1] + XS[4]) / 2, GROUND + 60, "4 said nothing", R)
+    b += label((XS[1] + XS[4]) / 2, GROUND + 60, "4 assumed", R)
     return b
