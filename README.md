@@ -9,7 +9,7 @@ About work, craft, money, health, teams and the rest of life. Each one is a shor
 
 **See them all in the gallery: https://c0sm0cats.github.io/redgreen/**
 
-**RSS feed** for new illustrations: https://c0sm0cats.github.io/redgreen/feed.xml
+<img src="web/rss.svg" width="16" height="16" alt=""> **RSS feed** for new illustrations: https://c0sm0cats.github.io/redgreen/feed.xml
 
 Free to share, unmodified and with credit, for non-commercial use ([CC BY-NC-ND 4.0](LICENSE-IMAGES)).
 

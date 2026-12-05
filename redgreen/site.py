@@ -2,6 +2,7 @@
 
 Markup is generated here; styling and behaviour live in web/style.css and web/app.js.
 """
+import hashlib
 import os
 import shutil
 import subprocess
@@ -24,6 +25,12 @@ RSS_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
 RSS = f'<a class="rss mono" href="{BASE}feed.xml" title="Subscribe to new illustrations (Atom feed)">{RSS_ICON}RSS</a>'
 WEB_FONTS = ("SpaceGrotesk-Bold.woff2", "SpaceGrotesk-Medium.woff2", "JetBrainsMono-Bold.woff2", "JetBrainsMono-Medium.woff2")
 THUMB, LARGE = 600, 2160
+ASSET_VERSION = {}  # file name -> short content hash, filled by build(); busts browser caches on every change
+
+
+def asset(root, name):
+    v = ASSET_VERSION.get(name)
+    return f"{root}{name}" + (f"?v={v}" if v else "")
 
 
 def nest(svg, x, y, size):
@@ -95,7 +102,7 @@ def head(title, description, path, image, alt, root, extra=""):
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <link rel="preload" href="{root}fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{asset(root, "style.css")}">
 <link rel="alternate" type="application/atom+xml" title="{NAME}" href="{BASE}feed.xml">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:type" content="website">
@@ -111,7 +118,7 @@ def head(title, description, path, image, alt, root, extra=""):
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{BASE}{image}">
 <meta name="twitter:image:alt" content="{e(alt)}">
-<script src="{root}app.js" defer></script>
+<script src="{asset(root, "app.js")}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -286,6 +293,8 @@ def build(arts, root, images, out, renderer):
 
     for name in ("style.css", "app.js", "favicon.svg"):
         shutil.copy(os.path.join(root, "web", name), out)
+        with open(os.path.join(root, "web", name), "rb") as f:
+            ASSET_VERSION[name] = hashlib.sha256(f.read()).hexdigest()[:10]
     for name in WEB_FONTS:
         shutil.copy(os.path.join(root, "fonts", name), os.path.join(out, "fonts"))
     with open(os.path.join(root, "web", "favicon.svg"), encoding="utf-8") as f:
